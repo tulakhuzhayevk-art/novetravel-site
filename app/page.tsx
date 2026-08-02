@@ -19,10 +19,17 @@ const heroImages = ["/hero/1.jpg", "/hero/2.jpg", "/hero/3.jpg", "/hero/4.jpg"];
 const clientImages = [
   "/clients/clients1.jpg",
   "/clients/clients2.jpg",
-  "/clients/clients3.jpg",
-  "/clients/clients4.jpg",
   "/clients/clients5.jpg",
   "/clients/clients6.jpg",
+];
+
+const toshibaImages = [
+  "/clients/clients7.jpg",
+  "/clients/clients8.jpg",
+  "/clients/clients9.jpg",
+  "/clients/clients10.jpg",
+  "/clients/clients11.jpg",
+  "/clients/clients12.jpg",
 ];
 
 const cityImageMap: Record<CityKey, string> = {
@@ -797,32 +804,89 @@ export default function Home() {
         </div>
 
         <div className="mt-5 grid gap-5 md:grid-cols-2">
-          <button
-            type="button"
-            onClick={() => openLightbox(4)}
-            className="group relative overflow-hidden rounded-[28px] text-left min-h-[280px] border border-white/80 bg-white/70 shadow-[0_18px_50px_rgba(0,0,0,0.06)] backdrop-blur-xl"
-          >
-            <img src={clientImages[4]} alt="Nova Travel clients 5" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
-            <div className="absolute bottom-0 left-0 p-6">
-              <div className="text-xl font-semibold tracking-[-0.04em] text-white">{t.clients.card1}</div>
-            </div>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => openLightbox(5)}
-            className="group relative overflow-hidden rounded-[28px] text-left min-h-[280px] border border-white/80 bg-white/70 shadow-[0_18px_50px_rgba(0,0,0,0.06)] backdrop-blur-xl"
-          >
-            <img src={clientImages[5]} alt="Nova Travel clients 6" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
-            <div className="absolute bottom-0 left-0 p-6">
-              <div className="text-xl font-semibold tracking-[-0.04em] text-white">{t.clients.card2}</div>
-            </div>
-          </button>
-        </div>
+  {clientImages.slice(2, 4).map((image, index) => (
+    <button
+      key={image}
+      type="button"
+      onClick={() => openLightbox(index + 2)}
+      className="group relative min-h-[280px] overflow-hidden rounded-[28px] border border-white/80 bg-white/70 text-left shadow-[0_18px_50px_rgba(0,0,0,0.06)] backdrop-blur-xl transition duration-500 hover:-translate-y-1 hover:shadow-[0_28px_70px_rgba(0,0,0,0.10)]"
+    >
+      <img
+        src={image}
+        alt={`Nova Travel clients ${index + 3}`}
+        className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+    </button>
+  ))}
+</div>
       </section>
+      <section className="mx-auto max-w-7xl px-4 pb-24 md:px-8">
+  <div className="rounded-[42px] border border-white/80 bg-white/70 p-5 shadow-[0_30px_90px_rgba(0,0,0,0.06)] backdrop-blur-xl md:p-8">
+    
+    <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+      <div>
+        <div className="section-badge">
+          TOSHIBA MANAGERS
+        </div>
 
+        <h2 className="mt-5 text-4xl font-semibold leading-[0.98] tracking-[-0.06em] md:text-6xl">
+          {lang === "ru"
+            ? "Менеджеры Toshiba"
+            : "Toshiba Managers"}
+        </h2>
+
+        <p className="mt-5 max-w-2xl text-lg leading-8 text-black/60">
+          {lang === "ru"
+            ? "Реальные встречи и рабочие моменты с представителями Toshiba в Китае."
+            : "Real meetings and business moments with Toshiba representatives in China."}
+        </p>
+      </div>
+
+      <div className="rounded-full border border-black/10 bg-white px-5 py-3 text-sm text-black/50 shadow-sm">
+        {lang === "ru"
+          ? "Бизнес-встречи"
+          : "Business meetings"}
+      </div>
+    </div>
+
+    <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {toshibaImages.map((image, index) => (
+        <button
+          key={image}
+          type="button"
+          className="group relative overflow-hidden rounded-[32px] border border-white/80 bg-white shadow-[0_18px_50px_rgba(0,0,0,0.06)] transition duration-500 hover:-translate-y-2 hover:shadow-[0_28px_80px_rgba(0,0,0,0.12)]"
+        >
+          <img
+            src={image}
+            alt={`Toshiba ${index + 1}`}
+            className="h-[420px] w-full object-cover transition duration-700 group-hover:scale-110"
+          />
+
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+
+          <div className="absolute left-5 top-5 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs tracking-[0.22em] text-white backdrop-blur-md">
+            NOVA TRAVEL
+          </div>
+
+          <div className="absolute bottom-0 left-0 right-0 p-6 text-left">
+            <div className="text-2xl font-semibold tracking-[-0.04em] text-white">
+              {lang === "ru"
+                ? "Менеджер Toshiba"
+                : "Toshiba Manager"}
+            </div>
+
+            <div className="mt-2 text-sm leading-6 text-white/75">
+              {lang === "ru"
+                ? "Официальная бизнес-встреча в Китае"
+                : "Official business meeting in China"}
+            </div>
+          </div>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>
       <section className="mx-auto max-w-7xl px-4 py-24 md:px-8">
         <div className="max-w-3xl">
           <div className="section-badge">{t.trust.badge}</div>
